@@ -639,6 +639,31 @@ Item Level: 80
 		assert.True(socket.distanceToClassStart > 0)
 	end)
 
+	it("does not count Tribute from a conquered passive of the inactive weapon set", function()
+		local spec = build.spec
+		allocNode(spec, 25970, 0)
+		socketJewel(25970, [[
+Rarity: UNIQUE
+Undying Hate
+Timeless Jewel
+Limited to: 1 Historic
+Radius: Very Large
+Implicits: 0
+Glorifying the defilement of 1000 souls in tribute to Amanamu
+Passives in radius are Conquered by the Abyssals
+Historic
+]])
+		runCallback("OnFrame")
+		local tribute = build.calcsTab.mainOutput.Tribute
+		assert.is_true(tribute > 0)
+
+		-- All small passives that the jewel converts share the same Tribute mod
+		allocNode(spec, 28087, 2)
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.are.equal(tribute, build.calcsTab.mainOutput.Tribute)
+	end)
+
 	it("normal passive allocation promotes the shortest path instead of using a longer detour", function()
 		local spec = build.spec
 		allocNode(spec, 56651, 0)

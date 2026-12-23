@@ -338,6 +338,11 @@ function calcs.buildModListForNode(env, node, reuse, incSmallPassiveSkill, inclu
 	end
 
 	for i, mod in ipairs(modList) do
+		-- The tree's mods are shared by other nodes and later calculations, so tag a copy
+		if node.allocMode ~= 0 then
+			mod = copyTable(mod)
+			modList[i] = mod
+		end
 		local added = false
 		for j = #mod, 1, -1 do
 			if mod[j].type == "Condition" and mod[j].var and mod[j].var:match("^WeaponSet") then
